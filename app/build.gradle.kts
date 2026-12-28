@@ -1,3 +1,5 @@
+import java.util.Properties
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
@@ -17,7 +19,7 @@ fun versionCodeFrom(version: String): Int {
     return parts[0] * 100_000 + parts[1] * 1_000 + parts[2] * 10
 }
 
-val versionProps = java.util.Properties().apply {
+val versionProps = Properties().apply {
     file("version.properties").inputStream().use { load(it) }
 }
 val appVersionName = versionProps.getProperty("versionName")
