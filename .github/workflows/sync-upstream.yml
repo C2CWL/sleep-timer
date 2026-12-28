@@ -29,8 +29,8 @@ jobs:
       - name: Fetch upstream
         run: |
           git remote add upstream https://github.com/Xitee1/sleep-timer.git
-          git fetch upstream --tags --no-tags=false 2>/dev/null || git fetch upstream --tags
           git fetch upstream '+refs/heads/*:refs/remotes/upstream/*'
+          git fetch upstream --tags
 
       - name: Prepare sync branch
         id: prep
@@ -42,8 +42,16 @@ jobs:
           echo "base=$BASE" >> "$GITHUB_OUTPUT"
           echo "upstream=$UP" >> "$GITHUB_OUTPUT"
           echo "base=$BASE upstream=$UP"
+          if [ "$(git merge-base "$BASE" "$UP")" = "$UP" ]; then
+            echo "Fork already contains upstream main ($UP)"
+            echo "no_changes=1" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
           git checkout -B upstream-sync "$BASE"
-          # Replay upstream commits onto our fork base so our zh-CN changes stay on top.
+          # Replay upstream-only commits onto our fork base so zh-CN changes stay on top.
+          if ! git cherry-pick --no-commit "$UP..$BASE" 2>/dev/null && false; then
+            :
+          fi
           if ! git cherry-pick --no-commit "$BASE..$UP"; then
             echo "needs_resolution=1" >> "$GITHUB_OUTPUT"
             git checkout --theirs .
