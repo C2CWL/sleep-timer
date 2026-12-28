@@ -49,9 +49,6 @@ jobs:
           fi
           git checkout -B upstream-sync "$BASE"
           # Replay upstream-only commits onto our fork base so zh-CN changes stay on top.
-          if ! git cherry-pick --no-commit "$UP..$BASE" 2>/dev/null && false; then
-            :
-          fi
           if ! git cherry-pick --no-commit "$BASE..$UP"; then
             echo "needs_resolution=1" >> "$GITHUB_OUTPUT"
             git checkout --theirs .
@@ -71,7 +68,7 @@ jobs:
       - name: Open or update sync PR
         if: steps.prep.outputs.no_changes != '1'
         env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_TOKEN: [CLMA_CREDENTIAL] secrets.GITHUB_TOKEN }}
           BASE: ${{ steps.prep.outputs.base }}
           UPSTREAM: ${{ steps.prep.outputs.upstream }}
           NEEDS_RESOLUTION: ${{ steps.prep.outputs.needs_resolution }}
