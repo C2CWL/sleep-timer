@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">睡眠定时器</string>
+    <string name="start_timer">开始计时</string>
+    <string name="stop_timer">停止计时</string>
+    <string name="settings">设置</string>
+    <string name="cd_step_minus">减少时间</string>
+    <string name="cd_step_plus">增加时间</string>
+
+    <!-- 表盘下方的时间单位 -->
+    <string name="time_unit_minute">分钟</string>
+    <string name="time_unit_minutes">分钟</string>
+    <string name="time_unit_hr_min">时 · 分</string>
+    <string name="ends_at_time">将于 %1$s 结束</string>
+
+    <!-- 设置界面 -->
+    <string name="settings_title">设置</string>
+    <string name="category_appearance">外观</string>
+    <string name="stars_title">星空背景</string>
+    <string name="stars_description">表盘背后缓缓飘动的星空</string>
+    <string name="launch_animation_title">启动动画</string>
+    <string name="launch_animation_description">启动计时时播放按钮呈现火箭升空效果</string>
+    <string name="stars_unavailable">此主题不支持</string>
+    <string name="auto_rotate_title">自动旋转</string>
+    <string name="auto_rotate_dialog_title">选择旋转模式</string>
+    <string name="auto_rotate_system_title">跟随系统</string>
+    <string name="auto_rotate_system_description">仅在系统自动旋转开启时旋转</string>
+    <string name="auto_rotate_always_title">始终旋转</string>
+    <string name="auto_rotate_always_description">随设备方向旋转，即使系统已锁定旋转</string>
+    <string name="auto_rotate_portrait_title">仅限竖屏</string>
+    <string name="auto_rotate_portrait_description">从不旋转</string>
+    <string name="category_sleep_timer">睡眠定时器</string>
+    <string name="playback_title">播放</string>
+    <string name="playback_description">停止音频和视频播放</string>
+    <string name="fade_out_title">淡出时长</string>
+    <string name="fade_out_seconds">%d 秒</string>
+    <string name="fade_out_method_hold_to_change">%1$s · 长按更换方式</string>
+    <string name="fade_out_shizuku_missing">缺少 Shizuku 权限 · 轻点修复</string>
+    <string name="fade_out_change_method">更换方式</string>
+    <string name="fade_out_method_dialog_title">淡出方式</string>
+    <string name="fade_out_method_volume_steps_title">音量阶梯</string>
+    <string name="fade_out_method_volume_steps_description">逐级降低系统媒体音量。无需额外设置，但音量变化可能被察觉。</string>
+    <string name="fade_out_method_shizuku_title">通过 Shizuku 平滑淡出</string>
+    <string name="fade_out_method_shizuku_description">通过 Shizuku 平滑淡出正在播放的应用。未启用 Shizuku 时使用音量阶梯。</string>
+    <string name="track_end_title">播完当前歌曲</string>
+    <string name="track_end_off">关闭</string>
+    <string name="track_end_minutes">最多 %d 分钟</string>
+    <string name="track_end_choose_method">轻点进行设置</string>
+    <string name="track_end_hold_to_configure">长按配置</string>
+    <string name="track_end_notification_access_missing">缺少通知使用权 · 轻点修复</string>
+    <string name="track_end_shizuku_missing">缺少 Shizuku 权限 · 轻点修复</string>
+    <string name="track_end_change_method">更换方式</string>
+    <string name="track_end_disable_hint">要关闭此功能，请将滑块一直拖到最左侧的“关闭”。</string>
+    <string name="track_end_method_dialog_title">读取歌曲时长</string>
+    <string name="track_end_method_notification_title">通知使用权</string>
+    <string name="track_end_method_notification_description">从系统媒体会话读取歌曲时长。睡眠定时器不会读取通知内容。</string>
+    <string name="track_end_method_shizuku_title">Shizuku</string>
+    <string name="track_end_method_shizuku_description">通过 Shizuku 读取歌曲时长，无需额外权限。</string>
+    <string name="notification_access_dialog_title">需要通知使用权</string>
+    <string name="notification_access_body_required">要以这种方式读取歌曲时长，请在系统设置中为“睡眠定时器歌曲时长”开启通知使用权。睡眠定时器仅用它读取当前歌曲的时长和播放位置，不会读取任何通知内容。</string>
+    <string name="shizuku_feature_track_end">以这种方式读取歌曲时长需要 Shizuku，因为 Android 只允许特权应用查看其他应用的媒体会话。</string>
+    <string name="shizuku_feature_fade_out">平滑淡出需要 Shizuku，因为 Android 只允许特权应用调整其他应用的音量。</string>
+    <string name="step_minutes_title">+/− 步进</string>
+    <string name="step_minutes_value">%d 分钟</string>
+    <string name="shake_to_extend_title">摇一摇延时</string>
+    <string name="shake_to_extend_description">摇晃手机，按 +/− 步进延长正在运行的计时器</string>
+    <string name="screen_title">屏幕</string>
+    <string name="screen_description">计时结束时锁屏（可选 Shizuku）</string>
+    <string name="widget_config_title">小组件设置</string>
+    <string name="widget_config_description">选择轻点此小组件时启动的时长。每个小组件可单独配置。</string>
+    <string name="widget_config_save">保存</string>
+    <string name="widget_fixed_duration_title">固定时长</string>
+    <string name="widget_fixed_duration_off">此小组件使用上次设定的时长启动</string>
+    <string name="widget_fixed_duration_on">此小组件始终使用下方设定的时长启动</string>
+
+    <string name="category_haptic">触觉反馈</string>
+    <string name="haptic_title">触觉反馈</string>
+    <string name="haptic_description">操作定时器和控件时振动</string>
+
+    <!-- 主题名称 -->
+    <string name="theme_midnight">午夜</string>
+    <string name="theme_ocean">海洋</string>
+    <string name="theme_ember">余烬</string>
+    <string name="theme_light">浅色</string>
+    <string name="theme_basic">基础</string>
+    <string name="theme_amoled">AMOLED</string>
+
+    <!-- Shizuku 对话框 -->
+    <string name="shizuku_dialog_title">需要 Shizuku</string>
+    <string name="shizuku_body_not_installed">尚未安装 Shizuku。轻点下方查看安装与配置说明。</string>
+    <string name="shizuku_body_not_running">已安装 Shizuku，但服务未运行。请打开 Shizuku 应用并启动服务。</string>
+    <string name="shizuku_body_permission">睡眠定时器需要获得使用 Shizuku 的权限。</string>
+    <string name="shizuku_body_ready">Shizuku 已就绪。</string>
+    <string name="shizuku_action_install">安装说明</string>
+    <string name="shizuku_action_open">打开 Shizuku</string>
+    <string name="shizuku_action_grant">授予权限</string>
+    <string name="shizuku_action_ok">确定</string>
+    <string name="shizuku_action_cancel">取消</string>
+
+    <!-- 各功能的 Shizuku 说明 -->
+    <string name="shizuku_feature_soft_screen_off">软关屏通过 Shizuku 模拟按下电源键，因此生物识别解锁仍然可用。</string>
+    <string name="shizuku_feature_wifi">计时结束后关闭 WLAN 需要 Shizuku，因为新版 Android 禁止应用直接开关 WLAN。</string>
+    <string name="shizuku_feature_bluetooth">计时结束后关闭蓝牙需要 Shizuku，因为新版 Android 禁止应用直接开关蓝牙。</string>
+
+    <!-- 启动权限提示对话框中的简短功能标签 -->
+    <string name="shizuku_feature_label_display">关闭屏幕</string>
+    <string name="shizuku_feature_label_wifi">关闭 WLAN</string>
+    <string name="shizuku_feature_label_bluetooth">关闭蓝牙</string>
+    <string name="shizuku_feature_label_mobile_data">关闭移动数据</string>
+    <string name="shizuku_startup_intro">以下已启用的功能缺少 Shizuku 权限：</string>
+
+    <!-- 设备管理器权限对话框（启动时） -->
+    <string name="admin_dialog_title">需要设备管理器权限</string>
+    <string name="admin_body_required">缺少设备管理器权限。没有它，睡眠定时器无法在计时结束时锁屏。</string>
+    <string name="admin_action_grant">授予权限</string>
+
+    <!-- 启动权限警告的通用按钮 -->
+    <string name="dialog_action_ignore">忽略</string>
+
+    <!-- Shizuku 功能开关 -->
+    <string name="wifi_off_title">关闭 WLAN</string>
+    <string name="wifi_off_description">计时结束时关闭 WLAN（需要 Shizuku）</string>
+    <string name="bluetooth_off_title">关闭蓝牙</string>
+    <string name="bluetooth_off_description">计时结束时关闭蓝牙（需要 Shizuku）</string>
+    <string name="mobile_data_off_title">关闭移动数据</string>
+    <string name="mobile_data_off_description">计时结束时关闭移动数据（需要 Shizuku）</string>
+    <string name="shizuku_feature_mobile_data">计时结束后关闭移动数据需要 Shizuku，因为 Android 禁止应用直接开关移动数据。</string>
+
+    <!-- 锁屏方式对话框 -->
+    <string name="screen_method_dialog_title">选择锁屏方式</string>
+    <string name="screen_method_hard_title">设备管理器</string>
+    <string name="screen_method_hard_description">标准 Android 锁屏，解锁需要密码或图案。</string>
+    <string name="screen_method_soft_title">Shizuku（软锁屏）</string>
+    <string name="screen_method_soft_description">模拟电源键，生物识别解锁仍然可用。</string>
+    <string name="screen_method_accessibility_title">无障碍（软锁屏）</string>
+    <string name="screen_method_accessibility_description">通过无障碍服务模拟电源键锁屏。生物识别解锁仍然可用，无需 Shizuku。</string>
+    <string name="screen_method_active_hard">关闭屏幕 - 设备管理器</string>
+    <string name="screen_method_active_soft">关闭屏幕 - Shizuku</string>
+    <string name="screen_method_active_accessibility">关闭屏幕 - 无障碍</string>
+    <string name="screen_method_hard_revoked">关闭屏幕 - 设备管理器权限缺失</string>
+    <string name="screen_method_accessibility_revoked">关闭屏幕 - 无障碍服务已停用</string>
+
+    <!-- 无障碍服务对话框 -->
+    <string name="accessibility_dialog_title">需要无障碍服务</string>
+    <string name="accessibility_body_required">要以这种方式锁屏，请在系统无障碍设置中启用“睡眠定时器锁屏”。睡眠定时器仅用它锁屏，不会读取任何屏幕内容。</string>
+    <string name="accessibility_action_open_settings">打开设置</string>
+
+    <!-- 关于 -->
+    <string name="category_about">关于</string>
+    <string name="about_title">关于</string>
+    <string name="about_entry_title">关于本应用</string>
+    <string name="about_entry_description">版本、源码与支持</string>
+    <string name="about_version_title">版本</string>
+    <string name="about_author_title">作者</string>
+    <string name="about_author_value">Xitee</string>
+    <string name="about_repo_title">源代码</string>
+    <string name="about_repo_value">github.com/Xitee1/sleep-timer</string>
+    <string name="about_donate_title">捐赠</string>
+    <string name="about_donate_description">如果这款应用对你有帮助，愿意支持我的话可以在这里捐赠。</string>
+</resources>
