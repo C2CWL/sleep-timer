@@ -54,6 +54,7 @@ No accounts, no ads, no trackers, no network access.
 - 仓库：https://github.com/C2CWL/sleep-timer
 - 上游：https://github.com/Xitee1/sleep-timer
 - 应用包名仍为 `dev.xitee.sleeptimer`，与上游共用签名时可直接覆盖安装；若签名不同需先卸载上游版本。
+- 自动同步：`.github/workflows/sync-upstream.yml` 每天 UTC 02:17（北京时间 10:17）检查上游，有新提交时自动开 PR 并触发 CI，保留中文翻译；也可在 Actions 中手动运行 `Sync upstream`。
 
 ## Screenshots
 
@@ -98,7 +99,7 @@ SleepTimer is available on [F-Droid](https://f-droid.org/packages/dev.xitee.slee
 
 ### GitHub Releases
 
-Signed APKs are published on the [Releases page](https://github.com/Xitee1/sleep-timer/releases).
+Signed APKs of this zh-CN fork are published on the [Releases page](https://github.com/C2CWL/sleep-timer/releases).
 
 ## Building from source
 
