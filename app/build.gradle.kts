@@ -1,3 +1,5 @@
+import java.util.Properties
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
@@ -6,9 +8,9 @@ plugins {
     alias(libs.plugins.ksp)
 }
 
-// Schema: major * 100000 + minor * 1000 + patch * 10, derived from the axion-release tag
-// version so versionCode stays monotonic with already-published releases (v1.0.1 = 100010).
-// Axion only accepts SemVer tags (v<major>.<minor>.<patch>); a hotfix is the next patch tag.
+// Schema: major * 100000 + minor * 1000 + patch * 10, derived from the version
+// in app/version.properties so versionCode stays monotonic with already-published
+// releases (v1.0.1 = 100010). Kept in sync with the v<major>.<minor>.<patch> tag.
 fun versionCodeFrom(version: String): Int {
     val parts = version.substringBefore("-").split(".").map { it.toInt() }
     require(parts.size == 3 && parts[1] <= 99 && parts[2] <= 99) {
@@ -16,6 +18,14 @@ fun versionCodeFrom(version: String): Int {
     }
     return parts[0] * 100_000 + parts[1] * 1_000 + parts[2] * 10
 }
+
+val versionProps = Properties().apply {
+    file("version.properties").inputStream().use { load(it) }
+}
+val appVersionName = versionProps.getProperty("versionName")
+    ?: error("app/version.properties missing versionName")
+val appVersionCode = versionProps.getProperty("versionCode")?.toInt()
+    ?: error("app/version.properties missing versionCode")
 
 android {
     namespace = "dev.xitee.sleeptimer"
@@ -25,8 +35,8 @@ android {
         applicationId = "dev.xitee.sleeptimer"
         minSdk = 26
         targetSdk = 36
-        versionCode = versionCodeFrom(project.version.toString())
-        versionName = project.version.toString()
+        versionCode = appVersionCode
+        versionName = appVersionName
     }
 
     signingConfigs {
