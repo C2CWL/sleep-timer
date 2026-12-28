@@ -76,7 +76,7 @@ No accounts, no ads, no trackers, no network access.
 The app declares a `ShizukuProvider` so it can talk to
 [Shizuku](https://shizuku.rikka.app/) when you enable the Wi-Fi off,
 Bluetooth off, mobile data off, Shizuku soft lock, Shizuku song length, or smooth fade-out features. Shizuku is **optional** — the core
-Timer works without it, and the provider is dormant until you opt in.
+timer works without it, and the provider is dormant until you opt in.
 
 The app does not request the `INTERNET` permission. It cannot connect to any
 network.
