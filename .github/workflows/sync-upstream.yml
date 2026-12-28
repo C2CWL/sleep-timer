@@ -1,0 +1,86 @@
+name: Sync upstream
+
+on:
+  schedule:
+    - cron: '17 2 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: sync-upstream
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    name: Sync Xitee1/sleep-timer into zh-CN fork
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          fetch-tags: true
+
+      - name: Fetch upstream
+        run: |
+          git remote add upstream https://github.com/Xitee1/sleep-timer.git
+          git fetch upstream --tags --no-tags=false 2>/dev/null || git fetch upstream --tags
+          git fetch upstream '+refs/heads/*:refs/remotes/upstream/*'
+
+      - name: Prepare sync branch
+        id: prep
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          BASE="$(git rev-parse HEAD)"
+          UP="$(git rev-parse refs/remotes/upstream/main)"
+          echo "base=$BASE" >> "$GITHUB_OUTPUT"
+          echo "upstream=$UP" >> "$GITHUB_OUTPUT"
+          echo "base=$BASE upstream=$UP"
+          git checkout -B upstream-sync "$BASE"
+          # Replay upstream commits onto our fork base so our zh-CN changes stay on top.
+          if ! git cherry-pick --no-commit "$BASE..$UP"; then
+            echo "needs_resolution=1" >> "$GITHUB_OUTPUT"
+            git checkout --theirs .
+            git add -A
+            git cherry-pick --quit || true
+          else
+            echo "needs_resolution=0" >> "$GITHUB_OUTPUT"
+            if git diff --cached --quiet; then
+              echo "no_changes=1" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+          fi
+          echo "no_changes=0" >> "$GITHUB_OUTPUT"
+          git commit -m "chore: sync upstream Xitee1/sleep-timer $UP"
+          git push --force-with-lease origin upstream-sync
+
+      - name: Open or update sync PR
+        if: steps.prep.outputs.no_changes != '1'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          BASE: ${{ steps.prep.outputs.base }}
+          UPSTREAM: ${{ steps.prep.outputs.upstream }}
+          NEEDS_RESOLUTION: ${{ steps.prep.outputs.needs_resolution }}
+        run: |
+          TITLE="chore: 同步上游更新 ($(echo "$UPSTREAM" | cut -c1-7))"
+          BODY="自动同步 Xitee1/sleep-timer 的更新，保留本 fork 的简体中文资源。
+
+上游提交：$UPSTREAM
+Fork 基线：$BASE"
+          if [ "$NEEDS_RESOLUTION" = "1" ]; then
+            BODY="$BODY
+
+⚠️ 存在冲突并已按上游版本自动解决，请检查新增字符串是否需要补译 values-zh-rCN。"
+          fi
+          EXISTING="$(gh pr list --repo "$GITHUB_REPOSITORY" --head upstream-sync --base main --state open --json number --jq '.[0].number // empty')"
+          if [ -n "$EXISTING" ]; then
+            gh pr edit "$EXISTING" --repo "$GITHUB_REPOSITORY" --title "$TITLE" --body "$BODY"
+          else
+            gh pr create --repo "$GITHUB_REPOSITORY" --head upstream-sync --base main --title "$TITLE" --body "$BODY"
+          fi
