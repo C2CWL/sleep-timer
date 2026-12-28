@@ -17,7 +17,7 @@ Versioning is dynamic via the [axion-release](https://github.com/allegro/axion-r
 **Release checklist (do this in the commit you will tag, before pushing the tag):**
 
 1. Bump `app/version.properties` to the new `versionName`/`versionCode`. This file is **not** read by Gradle — axion-release still derives the real build values from the tag — it exists only so F-Droid's `checkupdates` can read the version statically (see `UpdateCheckData` in the fdroiddata recipe). It must match the tag or the release build fails.
-2. Hand-write the changelog for the new `versionCode` in **both** locales: `fastlane/metadata/android/en-US/changelogs/<versionCode>.txt` and `.../de-DE/changelogs/<versionCode>.txt`, each ≤500 chars, user-facing tone. F-Droid displays only the current version's file and reads it from the tagged tree.
+2. Hand-write the changelog for the new `versionCode` in **all** locales: `fastlane/metadata/android/en-US/changelogs/<versionCode>.txt`, `.../de-DE/changelogs/<versionCode>.txt` and `.../zh-CN/changelogs/<versionCode>.txt`, each ≤500 chars, user-facing tone. F-Droid displays only the current version's file and reads it from the tagged tree.
 
 The `release.yml` workflow enforces both (a `Verify release metadata matches tag` step) and fails the tag build if `version.properties` disagrees with the tag or a changelog is missing/oversized. If it fails, fix on `main`, then delete and re-push the tag. F-Droid builds the app itself from source (unsigned via `-PdisableSigning`); the GitHub release APK is unaffected.
 
@@ -69,7 +69,7 @@ The smooth fade-out (`FadeOutMethod.Shizuku`) applies `VolumeShaper`s to other a
 
 - **No `INTERNET` permission.** The app must never make a network call. Do not add analytics, crash reporting, Firebase, Play Services, ads, or any third-party SDK that opens a socket.
 - **All settings live in DataStore Preferences.** Global settings go in `UserSettings`: add one by extending `UserSettings`, mapping a new `Preferences.Key` in `SettingsRepositoryImpl`, and exposing an `updateX` method. Per-instance or otherwise dynamic config that doesn't fit the one-value-per-setting model may use its own repository over the same DataStore file (see `WidgetConfigRepository`, keyed by `appWidgetId` and pruned in the provider's `onDeleted`) — but never introduce a second storage mechanism.
-- Strings are localized — any user-visible string added to `values/strings.xml` must also be translated in `values-de/strings.xml`.
+- Strings are localized — any user-visible string added to `values/strings.xml` must also be translated in `values-de/strings.xml` and `values-zh-rCN/strings.xml`.
 
 ## Project rules
 

@@ -45,7 +45,15 @@ No accounts, no ads, no trackers, no network access.
   button (both can be disabled)
 - Foreground service keeps the timer reliable even when the app is in the
   background
-- English and German translations
+- English, German and Simplified Chinese translations
+
+## 简体中文版
+
+本项目是 [Xitee1/sleep-timer](https://github.com/Xitee1/sleep-timer) 的简体中文汉化 fork，新增 `values-zh-rCN` 语言资源与 F-Droid 中文元数据，保留原作者与 GPL-3.0-or-later 许可证。
+
+- 仓库：https://github.com/C2CWL/sleep-timer
+- 上游：https://github.com/Xitee1/sleep-timer
+- 应用包名仍为 `dev.xitee.sleeptimer`，与上游共用签名时可直接覆盖安装；若签名不同需先卸载上游版本。
 
 ## Screenshots
 
@@ -68,7 +76,7 @@ No accounts, no ads, no trackers, no network access.
 The app declares a `ShizukuProvider` so it can talk to
 [Shizuku](https://shizuku.rikka.app/) when you enable the Wi-Fi off,
 Bluetooth off, mobile data off, Shizuku soft lock, Shizuku song length, or smooth fade-out features. Shizuku is **optional** — the core
-timer works without it, and the provider is dormant until you opt in.
+Timer works without it, and the provider is dormant until you opt in.
 
 The app does not request the `INTERNET` permission. It cannot connect to any
 network.

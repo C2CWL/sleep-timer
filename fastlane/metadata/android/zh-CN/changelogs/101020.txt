@@ -1,0 +1,1 @@
+* 内部：从 APK 中移除 Google Play 依赖元数据块（F-Droid 收录要求）。无界面变化。
