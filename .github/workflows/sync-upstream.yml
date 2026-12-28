@@ -68,20 +68,18 @@ jobs:
       - name: Open or update sync PR
         if: steps.prep.outputs.no_changes != '1'
         env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_TOKEN: [CLMA_CREDENTIAL] secrets.GITHUB_TOKEN }}
           BASE: ${{ steps.prep.outputs.base }}
           UPSTREAM: ${{ steps.prep.outputs.upstream }}
           NEEDS_RESOLUTION: ${{ steps.prep.outputs.needs_resolution }}
         run: |
           TITLE="chore: 同步上游更新 ($(echo "$UPSTREAM" | cut -c1-7))"
           BODY="自动同步 Xitee1/sleep-timer 的更新，保留本 fork 的简体中文资源。
-
-上游提交：$UPSTREAM
-Fork 基线：$BASE"
+          上游提交：$UPSTREAM
+          Fork 基线：$BASE"
           if [ "$NEEDS_RESOLUTION" = "1" ]; then
             BODY="$BODY
-
-⚠️ 存在冲突并已按上游版本自动解决，请检查新增字符串是否需要补译 values-zh-rCN。"
+            ⚠️ 存在冲突并已按上游版本自动解决，请检查新增字符串是否需要补译 values-zh-rCN。"
           fi
           EXISTING="$(gh pr list --repo "$GITHUB_REPOSITORY" --head upstream-sync --base main --state open --json number --jq '.[0].number // empty')"
           if [ -n "$EXISTING" ]; then
